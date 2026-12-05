@@ -1,0 +1,236 @@
+[
+  {
+    "slug": "nokto-agent-orchestrator",
+    "name": "Agent Orchestrator",
+    "category": "Programvareutvikling",
+    "headline": "Fra utviklingsoppgave til testet kode.",
+    "intro": "Automatiserer planlegging, implementering, kodegjennomgang og testing. Claude Code, Codex og Gemini har avgrensede roller. Utvikleren avgjør hvilke endringer som flettes inn.",
+    "example": "En nettbutikk trenger en ny funksjon. Oppgaven beskrives med tillatte filer, akseptansekriterier og tester. Systemet leverer en kontrollert kodeendring til gjennomgang.",
+    "steps": [
+      "Definer oppgave, scope og tester.",
+      "Implementer i en isolert Git-worktree.",
+      "Gjennomgå diffen, kjør tester og skann etter hemmeligheter.",
+      "Lever en pull request til menneskelig godkjenning."
+    ],
+    "result": "195 bestått, 1 hoppet over i v1.0.0",
+    "date": "2026-12-05",
+    "ci": "47462934031",
+    "limits": "Push-vakten er ikke en sikkerhetssandkasse for agentprosessen. Live AI-integrasjonstester er ikke en del av ordinær CI.",
+    "tech": [
+      "TypeScript",
+      "Claude Code",
+      "Codex",
+      "Gemini",
+      "MCP"
+    ],
+    "command": "npm install github:noktohq/nokto-agent-orchestrator#v1.0.0",
+    "image": "orchestrator",
+    "related": "nokto-adk-pr-agent",
+    "detail": "https://github.com/noktohq/nokto-agent-orchestrator/releases/tag/v1.0.0",
+    "detailLabel": "Release v1.0.0"
+  },
+  {
+    "slug": "nokto-adk-pr-agent",
+    "name": "ADK PR Agent",
+    "category": "Programvareutvikling",
+    "headline": "Presise oppgaver før AI får skrive kode.",
+    "intro": "Gemini og Google ADK gjør forespørsler om til validerte oppgavekontrakter. Agenten undersøker GitHub med avgrenset lesetilgang og beregner leveranserisiko i kode.",
+    "example": "En utvikler skal endre dokumentasjon uten å røre kildekoden. Agenten avklarer tillatte filer, testkrav og hva som skal godkjennes.",
+    "steps": [
+      "Samle mål, scope og akseptansekriterier.",
+      "Les begrenset GitHub-kontekst.",
+      "Beregn risiko og valider oppgavekontrakten.",
+      "Overlever kontrakten til et menneske for eventuell kjøring."
+    ],
+    "result": "26 enhetstester bestått",
+    "date": "2026-09-21",
+    "ci": "35566261488",
+    "limits": "Agenten endrer ikke kode, kjører ikke oppgaver eller oppretter PR-er. Live Vertex AI-tester er separate.",
+    "tech": [
+      "Python",
+      "Google ADK",
+      "Gemini",
+      "Vertex AI"
+    ],
+    "command": "uv run pytest tests/unit -q",
+    "image": "adk",
+    "related": "nokto-agent-orchestrator",
+    "detail": "https://github.com/noktohq/nokto-adk-pr-agent/blob/main/docs/verification-status.md",
+    "detailLabel": "Verifikasjonsstatus"
+  },
+  {
+    "slug": "nokto-ai-output-validator",
+    "name": "AI Output Validator",
+    "category": "Datakvalitet",
+    "headline": "Stopp ugyldige AI-svar før de når neste system.",
+    "intro": "Validerer strukturerte AI-svar mot et eksplisitt skjema. Fanger ugyldig JSON, manglende felt, feil datatyper, ugyldige verdier og uutfylte plassholdere.",
+    "example": "En AI lager produktdata for en nettbutikk. Et svar mangler et påkrevd felt eller har feil datatype. Validatoren rapporterer feilen før dataene brukes videre.",
+    "steps": [
+      "Definer påkrevde felt, typer og tillatte verdier.",
+      "Kontroller JSON og feltregler.",
+      "Rapporter feil eller blokker uutfylte plassholdere.",
+      "Bruk bare strukturelt validert output videre."
+    ],
+    "result": "106 tester bestått",
+    "date": "2026-10-25",
+    "ci": "40214277952",
+    "limits": "Validerer struktur, ikke sannhet eller innholdssikkerhet. HTML må fortsatt saniteres. Nestede objekter har begrenset skjemavalidering.",
+    "tech": [
+      "Python",
+      "JSON",
+      "LLM",
+      "Schema"
+    ],
+    "command": "python -m pytest tests/ -v",
+    "image": "ai-validator",
+    "related": "nokto-data-validator",
+    "detail": "https://github.com/noktohq/nokto-ai-output-validator/blob/main/SECURITY.md",
+    "detailLabel": "Sikkerhetsgrenser"
+  },
+  {
+    "slug": "nokto-data-validator",
+    "name": "Data Validator",
+    "category": "Datakvalitet",
+    "headline": "Strukturerte dokumenter. Kontrollerbare regler.",
+    "intro": "Validerer Markdown-biblioteker mot deklarerte skjemaer. Kontrollerer påkrevde felt, seksjoner og variable plassholdere uten runtime-avhengigheter.",
+    "example": "Et bibliotek med instrukser skal brukes av flere AI-agenter. Manglende obligatoriske seksjoner og feil dokumentstruktur blir rapportert før biblioteket tas i bruk.",
+    "steps": [
+      "Velg eksplisitt skjema eller manifest.",
+      "Les relevante Markdown-filer.",
+      "Sjekk felter, seksjoner og plassholdere.",
+      "Rapporter konkrete feil med feilstatus."
+    ],
+    "result": "17 tester bestått",
+    "date": "2026-10-25",
+    "ci": "40214321149",
+    "limits": "Kontrollerer struktur, ikke faktainnhold. Automatisk skjemavalg er eldre oppførsel og gir advarsel; eksplisitt skjema anbefales.",
+    "tech": [
+      "Python",
+      "Markdown",
+      "CLI",
+      "Schema"
+    ],
+    "command": "python -m src.validator ./library --schema generator",
+    "image": "data-validator",
+    "related": "nokto-ai-output-validator",
+    "detail": "https://github.com/noktohq/nokto-data-validator#readme",
+    "detailLabel": "Bruk og skjemaer"
+  },
+  {
+    "slug": "nokto-integration-kit",
+    "name": "Integration Kit",
+    "category": "Integrasjoner",
+    "headline": "Koble AI-verktøy til Shopify Catalog API.",
+    "intro": "En MCP-proxy over stdio som videresender JSON-RPC til Shopify Catalog API. Håndterer OAuth-tokenfornyelse, protokollvalidering, timeouts og størrelsesgrenser.",
+    "example": "Et AI-verktøy trenger tilgang til produktkatalogen. Proxyen håndterer token og protokoll mellom verktøyet og Shopify, i stedet for at hver integrasjon implementerer dette selv.",
+    "steps": [
+      "Les én JSON-RPC-melding per linje.",
+      "Avvis ugyldige meldinger og overskridelser.",
+      "Hent og gjenbruk OAuth-token.",
+      "Videresend svar eller normalisert feil."
+    ],
+    "result": "50 tester bestått",
+    "date": "2026-10-25",
+    "ci": "40214358343",
+    "limits": "Proxyen forhandler ikke MCP-versjon selv og støtter ikke batchmeldinger. Videresendte kall retries ikke automatisk. Tester bruker mockede nettverkskall.",
+    "tech": [
+      "Node.js",
+      "MCP",
+      "JSON-RPC",
+      "OAuth",
+      "Shopify"
+    ],
+    "command": "npm test",
+    "image": "integration",
+    "related": "nokto-shopify-sync-core",
+    "detail": "https://github.com/noktohq/nokto-integration-kit/blob/main/docs/api-integration-principles.md",
+    "detailLabel": "Integrasjonsprinsipper"
+  },
+  {
+    "slug": "nokto-shopify-sync-core",
+    "name": "Shopify Sync Core",
+    "category": "Integrasjoner",
+    "headline": "Synkroniser lager og pris uten å gjette.",
+    "intro": "En Shopify Admin REST-klient for synkronisering av lager og pris fra eksterne kilder, koblet på SKU. Støtter OAuth, paginering, avgrensede retries og dry-run.",
+    "example": "En leverandør sender lager- og prisdata. Manglende lagerstatus behandles som ukjent, ikke null. Duplikate SKU-er rapporteres i stedet for å oppdatere feil variant.",
+    "steps": [
+      "Koble eksterne varer til Shopify-varianter via SKU.",
+      "Kontroller mengde, pris og konflikter.",
+      "Forhåndsvis med dry-run og kun lesetilgang.",
+      "Synkroniser gyldige endringer og rapporter utfall."
+    ],
+    "result": "62 tester bestått",
+    "date": "2026-10-25",
+    "ci": "40214220573",
+    "limits": "Bygger på Shopify Admin REST API. Bruk eksplisitt lokasjon for flere lagre. Ukjent utfall etter en skrivefeil må avstemmes.",
+    "tech": [
+      "Python",
+      "Shopify Admin REST",
+      "Inventory",
+      "OAuth"
+    ],
+    "command": "python -m pytest tests/ -v",
+    "image": "sync",
+    "related": "nokto-integration-kit",
+    "detail": "https://github.com/noktohq/nokto-shopify-sync-core/blob/main/SECURITY.md",
+    "detailLabel": "Sikkerhetsgrenser"
+  },
+  {
+    "slug": "haggle",
+    "name": "Haggle",
+    "category": "Handel og produkt",
+    "headline": "Kundens AI forhandler med butikkens AI.",
+    "intro": "Et WebMCP-prosjekt for prisforhandling i Shopify. Kundens agent kan gi bud; butikkens server avgjør prisen innenfor fastsatte grenser. En godkjent avtale kan bli en engangs rabattkode.",
+    "example": "Kunden vil kjøpe en sykkel. Agenten foreslår en pris, får et motbud og kan akseptere en avtale. Kunden bruker rabattkoden i vanlig checkout.",
+    "steps": [
+      "Finn et tilgjengelig forhandlingsprodukt.",
+      "Send prisforslag via WebMCP.",
+      "Serveren håndhever prisgrense og antall runder.",
+      "En akseptert avtale kan utløse en engangs rabattkode."
+    ],
+    "result": "CI bestått",
+    "date": "2026-09-02",
+    "ci": "33617831534",
+    "limits": "Dokumentert Shopify-utviklingsbutikk og WebMCP-prototype. Faktisk live butikk, rabattkoder og nettleserstøtte må verifiseres før bruk.",
+    "tech": [
+      "JavaScript",
+      "WebMCP",
+      "Shopify",
+      "Cloud Run"
+    ],
+    "command": "cd server && npm test",
+    "image": "haggle-brand",
+    "related": "spoke",
+    "detail": "https://github.com/noktohq/haggle#reproducible-testing-no-accounts-needed",
+    "detailLabel": "Reproduserbare tester"
+  },
+  {
+    "slug": "spoke",
+    "name": "Spoke",
+    "category": "Handel og produkt",
+    "headline": "Sykkelvedlikehold med forhandlingsbar abonnementspris.",
+    "intro": "App-prototype for sykkelgarasje og servicehistorikk. Spoke+ demonstrerer en forhandlingsbasert betalingsvegg, der prisen velges fra forhåndsgodkjente nivåer.",
+    "example": "En sykkeleier registrerer vedlikehold. Ved oppgradering kan brukeren foreslå en abonnementspris innenfor nivåer som er godkjent av tilbyderen.",
+    "steps": [
+      "Registrer sykler og servicehistorikk.",
+      "Gi et bud på Spoke+.",
+      "Forhandlingsmotoren velger blant tillatte prisnivåer.",
+      "Reelle kjøp krever et konfigurert utviklingsbygg."
+    ],
+    "result": "CI bestått",
+    "date": "2026-09-21",
+    "ci": "35566381460",
+    "limits": "Prototype. Expo Go bruker simulerte kjøp. Reell RevenueCat-betaling krever konfigurert offering og utviklingsbygg; live betaling er ikke bekreftet.",
+    "tech": [
+      "JavaScript",
+      "React Native",
+      "Expo",
+      "RevenueCat"
+    ],
+    "command": "cd engine && npm test",
+    "image": "spoke",
+    "related": "haggle",
+    "detail": "https://github.com/noktohq/spoke#run-it",
+    "detailLabel": "Kjør prototypen"
+  }
+]

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Integration Kit | NOKTO</title>
+<meta name="description" content="En MCP-proxy over stdio som videresender JSON-RPC til Shopify Catalog API. Håndterer OAuth-tokenfornyelse, protokollvalidering, timeouts og størrelsesgrenser.">
+<link rel="canonical" href="https://noktohq.github.io/projects/nokto-integration-kit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOKTO">
+<meta property="og:title" content="Integration Kit | NOKTO">
+<meta property="og:description" content="En MCP-proxy over stdio som videresender JSON-RPC til Shopify Catalog API. Håndterer OAuth-tokenfornyelse, protokollvalidering, timeouts og størrelsesgrenser.">
+<meta property="og:url" content="https://noktohq.github.io/projects/nokto-integration-kit/">
+<meta property="og:image" content="https://noktohq.github.io/assets/integration.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Integration Kit | NOKTO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Integration Kit | NOKTO">
+<meta name="twitter:description" content="En MCP-proxy over stdio som videresender JSON-RPC til Shopify Catalog API. Håndterer OAuth-tokenfornyelse, protokollvalidering, timeouts og størrelsesgrenser.">
+<meta name="twitter:image" content="https://noktohq.github.io/assets/integration.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/nokto-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Hopp til innhold</a>
+<header><div class="wrap top"><a class="brand" href="/" aria-label="NOKTO prosjektportal"><img src="/assets/nokto-logo.svg" width="760" height="180" alt="NOKTO"></a><nav aria-label="Hovedmeny"><a href="/">Prosjekter</a><a href="https://github.com/noktohq">GitHub</a><a href="https://github.com/sponsors/noktohq">Støtt utviklingen</a></nav></div></header>
+<main id="main" class="wrap"><a href="/" class="back">← Alle prosjekter</a><section class="hero"><div class="eyebrow">Integration Kit / Integrasjoner</div><h1>Koble AI-verktøy til Shopify Catalog API.</h1><p class="lede">En MCP-proxy over stdio som videresender JSON-RPC til Shopify Catalog API. Håndterer OAuth-tokenfornyelse, protokollvalidering, timeouts og størrelsesgrenser.</p><div class="actions"><a href="https://github.com/noktohq/nokto-integration-kit" class="button primary">Se kildekoden</a><a href="https://github.com/noktohq/nokto-integration-kit/blob/main/docs/api-integration-principles.md" class="button">Integrasjonsprinsipper</a></div><div class="chips"><span class="chip">Node.js</span><span class="chip">MCP</span><span class="chip">JSON-RPC</span><span class="chip">OAuth</span><span class="chip">Shopify</span></div><div class="meta">MIT · <a href="https://github.com/noktohq/nokto-integration-kit/blob/main/LICENSE">Lisens</a></div></section>
+<section class="section"><div class="eyebrow">I PRAKSIS</div><h2>Dette løser prosjektet.</h2><p class="lede">Et AI-verktøy trenger tilgang til produktkatalogen. Proxyen håndterer token og protokoll mellom verktøyet og Shopify, i stedet for at hver integrasjon implementerer dette selv.</p></section>
+<section class="section"><div class="eyebrow">ARBEIDSFLYT</div><h2>Fire steg.</h2><div class="grid"><article class="step"><span class="number">01 / 04</span><p>Les én JSON-RPC-melding per linje.</p></article><article class="step"><span class="number">02 / 04</span><p>Avvis ugyldige meldinger og overskridelser.</p></article><article class="step"><span class="number">03 / 04</span><p>Hent og gjenbruk OAuth-token.</p></article><article class="step"><span class="number">04 / 04</span><p>Videresend svar eller normalisert feil.</p></article></div></section>
+<section class="section"><div class="eyebrow">VERIFIKASJON</div><h2>Dokumenterte kontroller.</h2><div class="split"><div class="card"><p class="ok">CI BESTÅTT · 2026-10-25</p><h3>50 tester bestått</h3><p>Datert CI-kjøring, ikke en ny live integrasjonstest.</p><a href="https://github.com/noktohq/nokto-integration-kit/actions/runs/40214358343">Se GitHub Actions-resultatet</a></div><div class="boundary"><h3>Viktige begrensninger</h3><p>Proxyen forhandler ikke MCP-versjon selv og støtter ikke batchmeldinger. Videresendte kall retries ikke automatisk. Tester bruker mockede nettverkskall.</p></div></div></section>
+<section class="section"><div class="eyebrow">KOM I GANG</div><h2>Prøv kildekoden.</h2><p>Følg prosjektets README for avhengigheter, oppsett og konfigurasjon. Eksempelkommando fra dokumentasjonen:</p><pre><code>npm test</code></pre><div class="actions"><a href="https://github.com/noktohq/nokto-integration-kit#readme" class="button primary">Les dokumentasjonen</a><a href="https://github.com/noktohq/nokto-integration-kit/issues" class="button">Feil og forslag</a></div></section>
+<section class="section"><div class="split"><div><h2>Relatert prosjekt</h2><a href="/projects/nokto-shopify-sync-core/">Shopify Sync Core</a><p>Synkroniser lager og pris uten å gjette.</p></div><div class="card"><h3>Støtt videreutviklingen</h3><p>Bidra til offentlig vedlikehold, testarbeid og dokumentasjon.</p><a href="https://github.com/sponsors/noktohq" class="button">Bli sponsor</a></div></div></section></main>
+<footer><div class="wrap footer"><span>NOKTO · Open engineering</span><span><a href="https://nokto.no">nokto.no</a> · <a href="https://github.com/noktohq">GitHub</a> · <a href="https://github.com/sponsors/noktohq">GitHub Sponsors</a></span></div></footer>
+</body>
+</html>
