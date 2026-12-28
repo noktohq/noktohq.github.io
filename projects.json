@@ -3,19 +3,19 @@
     "slug": "nokto-agent-orchestrator",
     "name": "Agent Orchestrator",
     "category": "Programvareutvikling",
-    "headline": "Fra utviklingsoppgave til testet kode.",
-    "intro": "Automatiserer planlegging, implementering, kodegjennomgang og testing. Claude Code, Codex og Gemini har avgrensede roller. Utvikleren avgjør hvilke endringer som flettes inn.",
+    "headline": "AI skriver koden. Et menneske avgjør.",
+    "intro": "AI som skriver kode, trenger grenser. Én AI skriver, en annen kontrollerer, testene må bestå, og ingenting flettes inn uten at et menneske sier ja.",
     "example": "En nettbutikk trenger en ny funksjon. Oppgaven beskrives med tillatte filer, akseptansekriterier og tester. Systemet leverer en kontrollert kodeendring til gjennomgang.",
     "steps": [
-      "Definer oppgave, scope og tester.",
-      "Implementer i en isolert Git-worktree.",
-      "Gjennomgå diffen, kjør tester og skann etter hemmeligheter.",
-      "Lever en pull request til menneskelig godkjenning."
+      "Definer oppgave, tillatte filer og tester.",
+      "Én AI skriver koden i en isolert Git-worktree.",
+      "En annen AI gjennomgår endringen, og testene kjøres.",
+      "Et menneske avgjør i en pull request."
     ],
-    "result": "195 bestått, 1 hoppet over i v1.0.0",
-    "date": "2026-12-05",
-    "ci": "47462934031",
-    "limits": "Push-vakten er ikke en sikkerhetssandkasse for agentprosessen. Live AI-integrasjonstester er ikke en del av ordinær CI.",
+    "result": "687 bestått, 30 hoppet over i v2.1.0",
+    "date": "2026-12-28",
+    "ci": "52211116498",
+    "limits": "En full kjøring med ekte AI-modeller er ikke gjennomført. Testene som krever ekte modeller eller betalte kall, hoppes over. Beståtte tester beviser bare det testene dekker.",
     "tech": [
       "TypeScript",
       "Claude Code",
@@ -23,11 +23,11 @@
       "Gemini",
       "MCP"
     ],
-    "command": "npm install github:noktohq/nokto-agent-orchestrator#v1.0.0",
+    "command": "npm install github:noktohq/nokto-agent-orchestrator#v2.1.0",
     "image": "orchestrator",
     "related": "nokto-adk-pr-agent",
-    "detail": "https://github.com/noktohq/nokto-agent-orchestrator/releases/tag/v1.0.0",
-    "detailLabel": "Release v1.0.0"
+    "detail": "https://github.com/noktohq/nokto-agent-orchestrator/blob/main/TESTRAPPORT.md",
+    "detailLabel": "Testrapport"
   },
   {
     "slug": "nokto-adk-pr-agent",

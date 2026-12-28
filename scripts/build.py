@@ -5,7 +5,8 @@ ROOT=Path(__file__).resolve().parents[1]
 DOCS=ROOT/'docs'
 BASE='https://noktohq.github.io'
 GITHUB='https://github.com/noktohq'
-SPONSOR='https://github.com/sponsors/noktohq'
+CTA='Fortell meg hva du vil automatisere'
+def kontakt(k): return 'https://nokto.no/kontakt/?fra=github-portal-'+k+'#kontaktForm'
 P=json.loads((ROOT/'projects.json').read_text(encoding='utf-8-sig'))
 BY={p['slug']:p for p in P}
 def e(s): return escape(str(s),quote=True)
@@ -42,9 +43,9 @@ def layout(title,desc,path,img,body):
 </head>
 <body>
 <a class="skip" href="#main">Hopp til innhold</a>
-<header><div class="wrap top"><a class="brand" href="/" aria-label="NOKTO prosjektportal"><img src="/assets/nokto-logo.svg" width="760" height="180" alt="NOKTO"></a><nav aria-label="Hovedmeny">{link('/','Prosjekter')}{link(GITHUB,'GitHub')}{link(SPONSOR,'Støtt utviklingen')}</nav></div></header>
+<header><div class="wrap top"><a class="brand" href="/" aria-label="NOKTO prosjektportal"><img src="/assets/nokto-logo.svg" width="760" height="180" alt="NOKTO"></a><nav aria-label="Hovedmeny">{link('/','Prosjekter')}{link(GITHUB,'GitHub')}{link(kontakt('meny'),'Kontakt')}</nav></div></header>
 <main id="main" class="wrap">{body}</main>
-<footer><div class="wrap footer"><span>NOKTO · Open engineering</span><span>{link('https://nokto.no','nokto.no')} · {link(GITHUB,'GitHub')} · {link(SPONSOR,'GitHub Sponsors')}</span></div></footer>
+<footer><div class="wrap footer"><span>Edin Nokto · Founder | Systems Architect &amp; AI Engineer</span><span>{link('https://nokto.no','nokto.no')} · {link(GITHUB,'GitHub')}</span></div></footer>
 </body>
 </html>
 '''
@@ -56,11 +57,11 @@ def root_page():
             if p['category']!=category: continue
             cards+=f'''<a class="card card-link" href="{url(p)}"><span class="eyebrow">{e(p['category'])}</span><h3>{e(p['name'])}</h3><p>{e(p['headline'])}</p>{chips(p)}<span class="arrow">Se prosjektet &rarr;</span></a>'''
         cards+='</div>'
-    body=f'''<section class="hero"><div class="eyebrow">NOKTO / ÅPEN KILDEKODE</div><h1>Bygg systemet.<br>Verifiser resultatet.</h1><p class="lede">Åtte åpne kodeprosjekter for AI, programvareutvikling, datakvalitet, integrasjoner og handel. Se hva de løser, hvordan de virker, og hva som faktisk er testet.</p><div class="actions">{link('#prosjekter','Utforsk prosjektene','button primary')}{link(SPONSOR,'Støtt videreutviklingen','button')}</div><div class="meta">8 prosjekter · MIT-lisenser · Offentlig kildekode</div></section>
+    body=f'''<section class="hero"><div class="eyebrow">EDIN NOKTO / SYSTEMARKITEKT OG AI-INGENIØR</div><h1>Jeg bygger systemene som fjerner manuelt arbeid.</h1><p class="lede">Programvare, AI-agenter og integrasjoner for bedrifter. Her er åtte åpne kodeprosjekter. Se hva de løser, og hva som faktisk er testet.</p><div class="actions">{link(kontakt('topp'),CTA,'button primary')}{link('#prosjekter','Se prosjektene','button')}</div><div class="meta">8 prosjekter · MIT-lisenser · Offentlig kildekode</div></section>
 <section class="section" id="prosjekter"><div class="eyebrow">PROSJEKTER</div><h2>Fra kode til praktisk verdi.</h2>{cards}</section>
 <section class="section"><div class="split"><div><h2>Kontroll i kode.</h2><p class="lede">Validering, avgrensede rettigheter, testbarhet og menneskelig godkjenning der handlinger får konsekvenser. Se hvert prosjekt for dets faktiske begrensninger.</p></div><div class="card"><h3>Dokumentert arbeid</h3><p>Hver prosjektside viser til kildekoden, MIT-lisensen og datert CI-bevis. Teststatus er et øyeblikksbilde, ikke en garanti for fremtidig drift.</p>{link(GITHUB,'Se alle offentlige repoer')}</div></div></section>
-<section class="section"><h2>Støtt åpen utvikling.</h2><p class="lede">Sponsing bidrar til vedlikehold, testing og videreutvikling av offentlig AI-infrastruktur.</p>{link(SPONSOR,'GitHub Sponsors','button primary')}</section>'''
-    return layout('NOKTO – Åpen programvare og AI-infrastruktur','Åtte åpne kodeprosjekter. Praktisk bruksverdi, kildekode og dokumentert testbevis.','/','/assets/portal.png',body)
+<section class="section"><h2>Hva gjør dere fortsatt for hånd?</h2><p class="lede">Svar innen én virkedag. Fast pris før oppstart. Du snakker direkte med den som bygger.</p>{link(kontakt('slutt'),CTA,'button primary')}</section>'''
+    return layout('Edin Nokto | Systemarkitekt og AI-ingeniør','Jeg bygger programvare, AI-agenter og integrasjoner som automatiserer arbeidet i bedrifter. Se koden og testene.','/','/assets/portal.png',body)
 def detail_page(p):
     steps=''.join(f'<article class="step"><span class="number">{i:02d} / 04</span><p>{e(s)}</p></article>' for i,s in enumerate(p['steps'],1))
     related=BY[p['related']]
@@ -71,7 +72,7 @@ def detail_page(p):
 <section class="section"><div class="eyebrow">ARBEIDSFLYT</div><h2>Fire steg.</h2><div class="grid">{steps}</div></section>
 <section class="section"><div class="eyebrow">VERIFIKASJON</div><h2>Dokumenterte kontroller.</h2><div class="split"><div class="card"><p class="ok">CI BESTÅTT · {e(p['date'])}</p><h3>{e(p['result'])}</h3><p>Datert CI-kjøring, ikke en ny live integrasjonstest.</p>{link(ci,'Se GitHub Actions-resultatet')}</div><div class="boundary"><h3>Viktige begrensninger</h3><p>{e(p['limits'])}</p></div></div></section>
 <section class="section"><div class="eyebrow">KOM I GANG</div><h2>Prøv kildekoden.</h2><p>Følg prosjektets README for avhengigheter, oppsett og konfigurasjon. Eksempelkommando fra dokumentasjonen:</p><pre><code>{e(p['command'])}</code></pre><div class="actions">{link(repo(p)+'#readme','Les dokumentasjonen','button primary')}{link(repo(p)+'/issues','Feil og forslag','button')}</div></section>
-<section class="section"><div class="split"><div><h2>Relatert prosjekt</h2>{link(url(related),related['name'])}<p>{e(related['headline'])}</p></div><div class="card"><h3>Støtt videreutviklingen</h3><p>Bidra til offentlig vedlikehold, testarbeid og dokumentasjon.</p>{link(SPONSOR,'Bli sponsor','button')}</div></div></section>'''
+<section class="section"><div class="split"><div><h2>Relatert prosjekt</h2>{link(url(related),related['name'])}<p>{e(related['headline'])}</p></div><div class="card"><h3>Trenger bedriften din dette?</h3><p>Svar innen én virkedag. Fast pris før oppstart.</p>{link(kontakt(p['image']),CTA,'button primary')}</div></div></section>'''
     return layout(p['name']+' | NOKTO',p['intro'],url(p),image(p),body)
 pages={DOCS/'index.html':root_page()}
 pages.update({DOCS/'projects'/p['slug']/'index.html':detail_page(p) for p in P})
